@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, FlaskConical, ShieldCheck } from "lucide-react";
 import { JsonLd } from "@/components/layout/json-ld";
 import { ButtonLink } from "@/components/ui/button";
+import { TestGrid } from "@/components/content/test-grid";
 import { LinkCard } from "@/components/ui/card";
 import { site } from "@/config/site";
 import { getEntries, getTests } from "@/lib/content";
@@ -15,8 +16,8 @@ export const metadata = buildMetadata({
 const principles = [
   {
     icon: FlaskConical,
-    title: "Documented questionnaires",
-    text: "Our tests use published, public-domain item pools such as the IPIP, with the source and scoring rules shown on every test page.",
+    title: "Clear about the method",
+    text: "Every test page explains where the questions come from, how results are worked out and how much weight they deserve.",
   },
   {
     icon: BookOpen,
@@ -25,8 +26,8 @@ const principles = [
   },
   {
     icon: ShieldCheck,
-    title: "Private by design",
-    text: "Tests are scored in your browser. Your answers are never sent to a server.",
+    title: "Honest about limits",
+    text: "Every test says what it can and can't tell you. None is a diagnosis, and none should be used to judge other people.",
   },
 ];
 
@@ -34,7 +35,7 @@ export default function Home() {
   const tests = getTests();
   const models = getEntries("models");
   const guides = [...getEntries("traits"), ...getEntries("articles")].slice(0, 6);
-  const featured = tests[0];
+  const featured = tests.find((t) => t.definition.slug === "big-five-test") ?? tests[0];
 
   return (
     <>
@@ -46,8 +47,8 @@ export default function Home() {
             Understand your personality, with the research behind it.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Take free personality tests built on documented questionnaires, then explore what your traits mean through clear,
-            referenced guides to the major personality models.
+            Take free personality tests, then explore what your traits mean through clear, referenced guides to the major
+            personality models.
           </p>
           {featured && (
             <div className="mt-8 flex flex-wrap gap-3">
@@ -68,19 +69,18 @@ export default function Home() {
           <h2 id="tests-heading" className="text-2xl font-bold tracking-tight">
             Personality tests
           </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tests.map(({ definition, questionnaire, entry }) => (
-              <LinkCard
-                key={definition.slug}
-                href={entry.href}
-                eyebrow={entry.frontmatter.eyebrow}
-                title={entry.frontmatter.title}
-                description={entry.frontmatter.description}
-                meta={`${questionnaire.items.length} statements · ~${definition.estimatedMinutes} min · Free`}
-              />
-            ))}
-          </div>
+          <TestGrid tests={tests.filter((t) => t.definition.category === "personality")} />
         </section>
+
+        {tests.some((t) => t.definition.category === "fun") && (
+          <section aria-labelledby="fun-heading">
+            <h2 id="fun-heading" className="text-2xl font-bold tracking-tight">
+              Fun & AI quizzes
+            </h2>
+            <p className="mt-2 text-muted-foreground">For fun and reflection. These are not research-based measures.</p>
+            <TestGrid tests={tests.filter((t) => t.definition.category === "fun")} />
+          </section>
+        )}
 
         <section aria-labelledby="models-heading">
           <h2 id="models-heading" className="text-2xl font-bold tracking-tight">

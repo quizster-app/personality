@@ -1,0 +1,13 @@
+{
+  "slug": "emotional-intelligence-quiz",
+  "title": "Emotional Intelligence Quiz",
+  "category": "personality",
+  "questionCount": 11,
+  "estimatedMinutes": 3,
+  "format": "knowledge",
+  "result": "A score out of 10 with feedback on each answer, and a level from Developing to High EQ.",
+  "basis": "10 multiple-choice questions on emotional intelligence concepts and everyday scenarios, each with one best answer. It tests what you know about emotional intelligence, not how you behave, and is not a clinical or validated EI measure.",
+  "rooquiz": {
+    "token": "cd8g5jes"
+  }
+}

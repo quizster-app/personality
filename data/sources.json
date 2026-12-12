@@ -157,5 +157,28 @@
     "publisher": "Psychological Bulletin, 130(6), 887–919",
     "doi": "10.1037/0033-2909.130.6.887",
     "type": "academic"
+  },
+  {
+    "id": "pittenger-2005",
+    "title": "Cautionary comments regarding the Myers-Briggs Type Indicator",
+    "authors": [
+      "Pittenger, D. J."
+    ],
+    "year": 2005,
+    "publisher": "Consulting Psychology Journal: Practice and Research, 57(3), 210–221",
+    "doi": "10.1037/1065-9293.57.3.210",
+    "type": "academic"
+  },
+  {
+    "id": "salovey-mayer-1990",
+    "title": "Emotional intelligence",
+    "authors": [
+      "Salovey, P.",
+      "Mayer, J. D."
+    ],
+    "year": 1990,
+    "publisher": "Imagination, Cognition and Personality, 9(3), 185–211",
+    "doi": "10.2190/DUGG-P24E-52WK-6CDG",
+    "type": "academic"
   }
 ]

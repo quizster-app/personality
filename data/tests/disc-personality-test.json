@@ -1,0 +1,13 @@
+{
+  "slug": "disc-personality-test",
+  "title": "DISC Personality Test",
+  "category": "personality",
+  "questionCount": 16,
+  "estimatedMinutes": 4,
+  "format": "trait-scores",
+  "result": "Scores for the four DISC styles on a radar chart, and how blended your style is.",
+  "basis": "12 workplace scenarios written for this test, based on the four DISC behavior styles. It is a quick self-reflection tool, not a validated or proprietary DISC assessment.",
+  "rooquiz": {
+    "token": "2xwn3ra8"
+  }
+}

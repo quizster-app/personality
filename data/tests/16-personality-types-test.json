@@ -1,0 +1,13 @@
+{
+  "slug": "16-personality-types-test",
+  "title": "16 Personality Types Test",
+  "category": "personality",
+  "questionCount": 20,
+  "estimatedMinutes": 3,
+  "format": "type",
+  "result": "One of 16 four-letter personality types, with strengths, growth areas and career ideas.",
+  "basis": "20 either/or questions, five for each of four preference pairs from Jungian type theory. It is a quick self-reflection tool and is not the official Myers-Briggs Type Indicator®.",
+  "rooquiz": {
+    "token": "tdraqdp3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "ai-work-style-quiz",
+  "title": "AI Work Style Quiz",
+  "category": "fun",
+  "questionCount": 10,
+  "estimatedMinutes": 3,
+  "format": "type",
+  "result": "One of five AI work styles, with strengths, blind spots and next steps.",
+  "basis": "10 everyday work scenarios. Each answer counts toward one or more styles, and the style with the most answers is your result. Written for fun and reflection; not a research-based measure.",
+  "rooquiz": {
+    "token": "xtgcnq3u"
+  }
+}

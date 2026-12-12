@@ -29,7 +29,7 @@ export default function Page() {
           questionnaire items only when their license allows it, and we write all result descriptions ourselves.
         </p>
         <p>
-          Scores are calculated in your browser using the scoring key published with each questionnaire. Where a test has no
+          Scores are calculated using the scoring key published with each questionnaire. Where a test has no
           published norms for the general population, we report where your answers fall within the possible range rather than a
           percentile, and we say so on the results page.
         </p>

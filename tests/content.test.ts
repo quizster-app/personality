@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getEntries, getRegistry, getTests } from "@/lib/content";
 
@@ -6,11 +7,26 @@ describe("content registry", () => {
     expect(() => getRegistry()).not.toThrow();
   });
 
-  it("has the Big Five test wired to its model, questionnaire and report", () => {
-    const [bigFive] = getTests();
-    expect(bigFive.definition.slug).toBe("big-five-test");
-    expect(bigFive.questionnaire.items).toHaveLength(50);
-    expect(Object.keys(bigFive.report.dimensions).sort()).toEqual(bigFive.definition.dimensions.map((d) => d.id).sort());
+  it("builds only tests that have a RooQuiz token, each with its page", () => {
+    const built = getTests().map((t) => t.definition.slug).sort();
+    const withToken = fs
+      .readdirSync("data/tests")
+      .map((f) => JSON.parse(fs.readFileSync(`data/tests/${f}`, "utf8")))
+      .filter((t) => t.rooquiz?.token)
+      .map((t) => t.slug)
+      .sort();
+    expect(built).toEqual(withToken);
+    for (const t of getTests()) expect(t.entry.href).toBe(`/tests/${t.definition.slug}/`);
+  });
+
+  it("keeps draft tests (no token) out of the site entirely", () => {
+    const drafts = fs
+      .readdirSync("data/tests")
+      .map((f) => JSON.parse(fs.readFileSync(`data/tests/${f}`, "utf8")))
+      .filter((t) => !t.rooquiz?.token)
+      .map((t) => t.slug);
+    const testPages = getEntries("tests").map((e) => e.slug);
+    for (const slug of drafts) expect(testPages).not.toContain(slug);
   });
 
   it("gives every page a unique title and description", () => {

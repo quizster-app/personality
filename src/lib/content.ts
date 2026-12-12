@@ -5,21 +5,17 @@ import { z } from "zod";
 import {
   type ContentSection,
   type Frontmatter,
-  type Questionnaire,
-  type ReportCopy,
   type Source,
   type TestDefinition,
   contentSections,
   frontmatterSchema,
-  questionnaireSchema,
-  reportSchema,
   sourcesFileSchema,
   testSchema,
 } from "./schemas";
 
 /**
  * Build-time content registry. Everything is read from disk once, validated with Zod,
- * and cross-checked (source ids, related links, test ↔ questionnaire ↔ report).
+ * and cross-checked (source ids, related links, test data ↔ test page ↔ model).
  * Any problem throws, which fails `next build` instead of shipping a broken page.
  */
 
@@ -38,9 +34,7 @@ export interface Entry {
 }
 
 export interface TestBundle {
-  definition: TestDefinition;
-  questionnaire: Questionnaire;
-  report: ReportCopy;
+  definition: TestDefinition & { rooquiz: NonNullable<TestDefinition["rooquiz"]> };
   entry: Entry;
 }
 
@@ -142,68 +136,33 @@ function buildRegistry(): Registry {
   const entries = new Map<ContentSection, Map<string, Entry>>();
   for (const section of contentSections) entries.set(section, loadEntries(section, problems));
 
-  const questionnaires = new Map<string, Questionnaire>();
-  for (const file of listFiles(path.join(DATA_DIR, "questions"), ".json")) {
-    const q = readJson(file, questionnaireSchema, problems);
-    if (q) questionnaires.set(q.id, q);
-  }
-
   const tests = new Map<string, TestBundle>();
+  const drafts = new Set<string>();
   for (const file of listFiles(path.join(DATA_DIR, "tests"), ".json")) {
     const definition = readJson(file, testSchema, problems);
     if (!definition) continue;
     const where = `data/tests/${definition.slug}.json`;
-    const questionnaire = questionnaires.get(definition.questionnaire);
-    const report = readJson(
-      path.join(DATA_DIR, "reports", `${definition.slug}.json`),
-      reportSchema,
-      problems,
-    );
+    if (path.basename(file, ".json") !== definition.slug) problems.push(`${where}: slug must match the file name`);
     const entry = entries.get("tests")?.get(definition.slug);
-
-    if (!questionnaire) problems.push(`${where}: unknown questionnaire "${definition.questionnaire}"`);
     if (!entry) problems.push(`${where}: missing page content/tests/${definition.slug}.mdx`);
-    if (!entries.get("models")?.has(definition.model)) {
+    if (definition.model && !entries.get("models")?.has(definition.model)) {
       problems.push(`${where}: unknown model "${definition.model}"`);
     }
-
-    const dimIds = new Set(definition.dimensions.map((d) => d.id));
-    if (questionnaire) {
-      for (const item of questionnaire.items) {
-        if (!dimIds.has(item.dimension)) {
-          problems.push(`${where}: question ${item.id} uses dimension "${item.dimension}" not in the test`);
-        }
-      }
-      for (const id of dimIds) {
-        if (!questionnaire.items.some((i) => i.dimension === id)) {
-          problems.push(`${where}: dimension "${id}" has no questions`);
-        }
-      }
-      const values = definition.scale.options.map((o) => o.value);
-      if (Math.min(...values) !== definition.scale.min || Math.max(...values) !== definition.scale.max) {
-        problems.push(`${where}: scale options must span min..max`);
-      }
+    if (!definition.rooquiz) {
+      // Not published in RooQuiz yet: keep it out of the build entirely.
+      drafts.add(definition.slug);
+      continue;
     }
-    if (report) {
-      for (const id of dimIds) {
-        if (!report.dimensions[id]) problems.push(`data/reports/${definition.slug}.json: no copy for "${id}"`);
-      }
-    }
-    if (questionnaire && entry) {
-      for (const id of questionnaire.sources) {
-        if (!entry.frontmatter.sources.includes(id)) {
-          problems.push(`content/tests/${definition.slug}.mdx: must cite questionnaire source "${id}"`);
-        }
-      }
-    }
-    if (questionnaire && report && entry) {
-      tests.set(definition.slug, { definition, questionnaire, report, entry });
-    }
+    if (entry) tests.set(definition.slug, { definition: { ...definition, rooquiz: definition.rooquiz }, entry });
   }
   for (const [slug] of entries.get("tests") ?? []) {
     if (!fs.existsSync(path.join(DATA_DIR, "tests", `${slug}.json`))) {
       problems.push(`content/tests/${slug}.mdx: no matching data/tests/${slug}.json`);
     }
+  }
+  for (const slug of drafts) {
+    entries.get("tests")?.delete(slug);
+    if (process.env.NODE_ENV !== "test") console.warn(`[content] test "${slug}" has no RooQuiz token yet: skipped`);
   }
 
   // Cross-references: every cited source and related link must resolve.
@@ -222,19 +181,6 @@ function buildRegistry(): Registry {
       }
     }
   }
-  for (const q of questionnaires.values()) {
-    for (const id of q.sources) {
-      if (!sources.has(id)) problems.push(`data/questions/${q.id}.json: unknown source "${id}"`);
-    }
-  }
-  for (const t of tests.values()) {
-    for (const d of t.definition.dimensions) {
-      if (d.traitRef && !refExists(d.traitRef)) {
-        problems.push(`data/tests/${t.definition.slug}.json: traitRef "${d.traitRef}" does not exist`);
-      }
-    }
-  }
-
   if (problems.length > 0) throw new ContentError(problems);
   return { sources, entries, tests };
 }

@@ -7,9 +7,9 @@ export const SITE_URL = "https://personality.quizster.app";
 export const site = {
   name: "Quizster Personality",
   shortName: "Personality",
-  tagline: "Evidence-informed personality tests and guides",
+  tagline: "Free personality tests and research-based guides",
   description:
-    "Free personality tests built on documented, public-domain questionnaires, with clear explanations of personality models, traits and the research behind them.",
+    "Free personality tests and quizzes, with clear, referenced guides to personality models, traits and the research behind them.",
   parentName: "Quizster",
   parentUrl: "https://quizster.app",
   locale: "en_US",

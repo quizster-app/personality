@@ -1,0 +1,13 @@
+{
+  "slug": "holiday-energy-type-quiz",
+  "title": "Holiday Energy Type Quiz",
+  "category": "fun",
+  "questionCount": 10,
+  "estimatedMinutes": 3,
+  "format": "type",
+  "result": "One of five holiday energy types, with tips for enjoying the season without burning out.",
+  "basis": "10 holiday-season scenarios. Each answer counts toward one or more types, and the type with the most answers is your result. Written for fun and reflection; not a research-based measure.",
+  "rooquiz": {
+    "token": "hxxqyksy"
+  }
+}

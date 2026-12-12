@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
-import { Assessment } from "@/components/assessment/assessment";
+import { RooQuizEmbed } from "@/components/assessment/rooquiz-embed";
 import { ArticleView } from "@/components/content/article-view";
+import { Callout } from "@/components/content/callout";
 import { Card } from "@/components/ui/card";
-import { getEntry, getEntryByRef, getSourcesByIds, getTest, getTests } from "@/lib/content";
+import { getEntry, getTest, getTests } from "@/lib/content";
+import type { TestDefinition } from "@/lib/schemas";
 import { entryMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -16,37 +18,40 @@ export async function generateMetadata({ params }: PageProps<"/tests/[slug]">) {
   return test ? entryMetadata(test.entry) : {};
 }
 
+const formatLabel: Record<TestDefinition["format"], string> = {
+  "trait-scores": "Score on each dimension",
+  type: "Matched to one result type",
+  knowledge: "Right/wrong answers, total score",
+  "ai-report": "Personal report written by AI",
+};
+
 export default async function Page({ params }: PageProps<"/tests/[slug]">) {
   const test = getTest((await params).slug);
   if (!test) notFound();
-  const { definition, questionnaire, report, entry } = test;
-  const model = getEntry("models", definition.model);
-
-  const traitHrefs = Object.fromEntries(
-    definition.dimensions.flatMap((d) => {
-      const trait = d.traitRef ? getEntryByRef(d.traitRef) : undefined;
-      return trait ? [[d.id, trait.href]] : [];
-    }),
-  );
-  const questionnaireSources = getSourcesByIds(questionnaire.sources);
+  const { definition, entry } = test;
+  const model = definition.model ? getEntry("models", definition.model) : undefined;
 
   const methodology = (
     <Card className="p-5 text-sm">
-      <p className="font-semibold">Methodology</p>
+      <p className="font-semibold">About this test</p>
       <dl className="mt-3 space-y-3">
         <div>
-          <dt className="text-muted-foreground">Questionnaire</dt>
-          <dd>{questionnaire.name}</dd>
-        </div>
-        <div>
-          <dt className="text-muted-foreground">Items</dt>
+          <dt className="text-muted-foreground">Length</dt>
           <dd>
-            {questionnaire.items.length} statements, {definition.scale.options.length}-point scale
+            {definition.questionCount} questions · about {definition.estimatedMinutes} minutes
           </dd>
         </div>
         <div>
-          <dt className="text-muted-foreground">Scoring</dt>
-          <dd>Keyed sum per dimension, shown as position in range (0–100). Not a percentile.</dd>
+          <dt className="text-muted-foreground">How results work</dt>
+          <dd>{formatLabel[definition.format]}</dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground">You get</dt>
+          <dd>{definition.result}</dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground">Questions</dt>
+          <dd>{definition.basis}</dd>
         </div>
         {model && (
           <div>
@@ -58,23 +63,6 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
             </dd>
           </div>
         )}
-        <div>
-          <dt className="text-muted-foreground">License</dt>
-          <dd>{questionnaire.license}</dd>
-        </div>
-        <div>
-          <dt className="text-muted-foreground">Based on</dt>
-          <dd>
-            {questionnaireSources.map((s, i) => (
-              <span key={s.id}>
-                {i > 0 && ", "}
-                <a href={`#source-${s.id}`} className="text-primary underline-offset-4 hover:underline">
-                  {s.label ?? `${s.authors[0]?.split(",")[0] ?? s.title}${s.year ? ` (${s.year})` : ""}`}
-                </a>
-              </span>
-            ))}
-          </dd>
-        </div>
       </dl>
     </Card>
   );
@@ -89,12 +77,20 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
       ]}
       aside={methodology}
       lead={
-        <Assessment
-          definition={definition}
-          questions={questionnaire.items}
-          reportCopy={report}
-          traitHrefs={traitHrefs}
-        />
+        <>
+          {definition.category === "fun" && (
+            <Callout type="caution">
+              This is a quiz for fun and self-reflection. Its questions and results were written for entertainment and are not a
+              research-based personality measure.
+            </Callout>
+          )}
+          <RooQuizEmbed
+            token={definition.rooquiz.token}
+            scriptSrc={definition.rooquiz.scriptSrc}
+            utmSource={definition.rooquiz.utmSource}
+            title={definition.title}
+          />
+        </>
       }
     />
   );

@@ -64,80 +64,43 @@ export const frontmatterSchema = z.object({
 });
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 
-// ---------------------------------------------------------------- Assessments
+// ---------------------------------------------------------------- Tests (hosted on RooQuiz)
 
-export const likertOption = z.object({
-  value: z.number().int(),
-  label: z.string().min(1),
-});
+export const testCategories = ["personality", "fun"] as const;
+export type TestCategory = (typeof testCategories)[number];
 
-export const dimensionSchema = z.object({
-  id: slug,
-  name: z.string().min(1),
-  /** The common OCEAN label this dimension corresponds to. */
-  alsoKnownAs: z.string().optional(),
-  short: z.string().min(1),
-  /** Trait page describing this dimension, if one exists. */
-  traitRef: contentRef.optional(),
-});
-
-export const bandSchema = z.object({
-  id: z.enum(["low", "mid", "high"]),
-  label: z.string().min(1),
-  /** Inclusive lower bound on the 0–100 position-in-range score. */
-  minPercent: z.number().min(0).max(100),
-});
-
+/**
+ * A test page's data. The test itself (questions, scoring, result page) is built and hosted in
+ * RooQuiz and embedded on the page; this file describes it so the page can explain it honestly.
+ */
 export const testSchema = z.object({
   slug,
   title: z.string().min(1),
-  model: slug,
-  questionnaire: slug,
+  /** "personality": based on an established model. "fun": entertainment / AI-generated, not a research scale. */
+  category: z.enum(testCategories),
+  /** Model page this test is based on, if any. */
+  model: slug.optional(),
+  questionCount: z.number().int().positive(),
   estimatedMinutes: z.number().int().positive(),
-  instructions: z.string().min(1),
-  scale: z.object({
-    min: z.number().int(),
-    max: z.number().int(),
-    options: z.array(likertOption).min(2),
-  }),
-  dimensions: z.array(dimensionSchema).min(1),
-  bands: z.array(bandSchema).length(3),
-  itemsPerPage: z.number().int().positive(),
+  /** How the result is produced, shown in the methodology card. */
+  format: z.enum(["trait-scores", "type", "knowledge", "ai-report"]),
+  /** One line describing what the taker gets, e.g. "Scores on five traits with a radar chart". */
+  result: z.string().min(1),
+  /** One or two sentences on where the questions come from and how far to trust them. */
+  basis: z.string().min(1),
+  /** Omit until the quiz is published in RooQuiz; tests without it are not built. */
+  rooquiz: z
+    .object({
+      /** Quiz public token, from RooQuiz → Share → Embed. */
+      token: z.string().regex(/^[A-Za-z0-9_-]+$/),
+      /** The quiz domain's embed script. */
+      scriptSrc: z
+        .url()
+        .refine((u) => u.startsWith("https://") && u.endsWith("/embed.js"), "Use https://<quiz-domain>/embed.js")
+        .default("https://quizster.app/embed.js"),
+      /** Recorded with every response so RooQuiz Insights can attribute it to this site. */
+      utmSource: z.string().default("personality.quizster.app"),
+    })
+    .optional(),
 });
 export type TestDefinition = z.infer<typeof testSchema>;
-
-export const questionSchema = z.object({
-  id: z.string().min(1),
-  text: z.string().min(1),
-  dimension: slug,
-  keyed: z.enum(["+", "-"]),
-});
-export type Question = z.infer<typeof questionSchema>;
-
-export const questionnaireSchema = z.object({
-  id: slug,
-  name: z.string().min(1),
-  sources: z.array(slug).min(1),
-  license: z.string().min(1),
-  items: z.array(questionSchema).min(1),
-});
-export type Questionnaire = z.infer<typeof questionnaireSchema>;
-
-const bandCopy = z.object({
-  headline: z.string().min(1),
-  summary: z.string().min(1),
-  strengths: z.array(z.string()).min(1),
-  watchouts: z.array(z.string()).min(1),
-});
-
-export const reportSchema = z.object({
-  test: slug,
-  intro: z.string().min(1),
-  disclaimer: z.string().min(1),
-  dimensions: z.record(
-    z.string(),
-    z.object({ low: bandCopy, mid: bandCopy, high: bandCopy }),
-  ),
-});
-export type ReportCopy = z.infer<typeof reportSchema>;
-export type BandCopy = z.infer<typeof bandCopy>;
