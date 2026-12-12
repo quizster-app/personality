@@ -93,12 +93,10 @@ export function SiteSearch() {
       <button
         type="button"
         onClick={show}
-        className="flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm text-muted-foreground hover:bg-muted"
+        className="grid size-11 place-items-center rounded-full text-foreground hover:bg-muted"
         aria-label="Search the site"
       >
-        <Search className="size-4" aria-hidden />
-        <span className="hidden lg:inline">Search</span>
-        <kbd className="hidden rounded border border-border px-1.5 text-[10px] lg:inline">⌘K</kbd>
+        <Search className="size-5" aria-hidden />
       </button>
       <dialog
         ref={dialogRef}

@@ -3,16 +3,17 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
-  secondary: "bg-muted text-foreground hover:bg-muted/70",
-  outline: "border border-border bg-background hover:bg-muted",
-  ghost: "hover:bg-muted",
+  primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+  secondary: "border border-primary bg-transparent text-primary hover:bg-primary-tint",
+  outline: "border border-line-strong bg-card text-foreground hover:bg-muted",
+  ghost: "text-foreground hover:bg-muted",
+  "on-dark": "bg-accent text-dark hover:brightness-95",
 } as const;
 
 const sizes = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-10 px-4 text-sm",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-[52px] px-7 text-base",
 } as const;
 
 interface StyleProps {
@@ -22,7 +23,7 @@ interface StyleProps {
 
 export function buttonClass({ variant = "primary", size = "md" }: StyleProps = {}, className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-(--dur) disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,
