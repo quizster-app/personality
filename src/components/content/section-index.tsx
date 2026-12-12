@@ -21,7 +21,7 @@ export function SectionIndex({
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map((e) => (
-          <LinkCard key={e.href} href={e.href} eyebrow={e.frontmatter.eyebrow} title={e.frontmatter.title} description={e.frontmatter.description} />
+          <LinkCard key={e.href} href={e.href} eyebrow={e.frontmatter.eyebrow} title={e.frontmatter.title} description={e.frontmatter.description} headingLevel="h2" />
         ))}
       </div>
     </div>
