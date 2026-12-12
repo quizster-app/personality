@@ -1,22 +1,22 @@
 ---
 title: How Big Five Personality Tests Are Scored
 eyebrow: Guide
-description: A step-by-step explanation of Big Five test scoring, covering response scales, reverse-keyed items, dimension totals, percentiles versus raw scores, and a worked example.
+description: How a 50-item Big Five test is scored, from response scales and reverse-keyed items to dimension totals of 10 to 50, score bands and a worked example.
 slug: how-big-five-tests-are-scored
 publishedAt: 2026-12-12
-updatedAt: 2026-12-12
+updatedAt: 2026-12-13
 sources:
   - ipip-50-sample
   - goldberg-1992
   - goldberg-2006
 related:
-  - tests/big-five-test
+  - tests/big-five-personality-test
   - models/big-five
 faq:
   - q: What is a reverse-keyed item?
     a: A statement worded in the opposite direction of the trait it measures, such as "Have little to say" for Extraversion. Its rating is flipped before it is added, so agreeing with it lowers the trait score.
   - q: Why don't all Big Five tests give the same score?
-    a: Tests use different statements, numbers of items, response scales and score formats. Some report raw ranges and others compare you to a norm group. Scores from different tests are not directly comparable.
+    a: Tests use different statements, numbers of items, response scales and score formats. Some report raw totals and others compare you to a norm group. Scores from different tests are not directly comparable.
   - q: What is a good Big Five score?
     a: There isn't one. Each end of every dimension has advantages and trade-offs, and what suits you depends on your goals and circumstances.
 ---
@@ -48,14 +48,16 @@ Mixing both directions helps reduce the effect of *acquiescence*, the tendency s
 
 The keyed values for each dimension's statements are summed. In the IPIP 50-item markers, each dimension has 10 statements, so each total falls between **10** (all lowest) and **50** (all highest).
 
-## Step 4: Express the total as a score
+## Step 4: Read the total as a raw score
 
-There are two common ways to present the total:
+A dimension total can be reported in different ways:
 
-- **Position in range.** Where the total falls between the lowest and highest possible values, shown on a 0–100 scale: `(total − 10) ÷ 40 × 100`. It describes your answers on their own terms.
+- **Raw total.** The sum itself, between 10 and 50 for a 10-item dimension. It describes your answers on their own terms, and it is what our [Big Five personality test](/tests/big-five-personality-test/) shows for each dimension.
 - **Percentile (norm-referenced).** How your total compares with a reference sample, such as "higher than 70% of adults". This requires norms collected from a population similar to the test taker, and the result depends heavily on which sample is used.
 
-Without norms that match the test taker's age, culture and language background, position in range is the more honest format: a score of 70 means the answers sit 70% of the way up the possible range, not that the person outscored 70% of people.
+Our test reports raw totals only. We have not collected norm data, so it does not give percentiles, and a score of 35 does not mean you scored higher than 35% (or any other share) of people. It also does not add the five dimensions into one overall number.
+
+One detail: the test reports **Emotional Stability**, the reverse of Neuroticism, so a higher total means calmer and more even-tempered. If you want the Neuroticism direction, it is roughly 60 minus your Emotional Stability total. Read more about [Neuroticism](/traits/neuroticism/).
 
 ## A worked example
 
@@ -74,11 +76,19 @@ Suppose someone answers the 10 Extraversion statements like this:
 | Don't mind being the center of attention. | + | 2 | 2 |
 | Am quiet around strangers. | − | 4 | 2 |
 
-The keyed total is 3 + 4 + 4 + 3 + 4 + 4 + 3 + 2 + 2 + 2 = **31**. As a position in range: (31 − 10) ÷ 40 × 100 = 52.5, rounded to **53** out of 100.
+The keyed total is 3 + 4 + 4 + 3 + 4 + 4 + 3 + 2 + 2 + 2 = **31**. On our test, an Extraversion total of 31 falls in the **Moderate** band (see Step 5).
 
 ## Step 5: Interpret with bands, carefully
 
-To make results easier to read, many tests group scores into broad bands such as *lower*, *moderate* and *higher*. Cut-offs like these are a presentation choice, not a clinical threshold, and a score near a boundary could easily fall on the other side on a different day.
+To make results easier to read, our test groups each dimension total into three broad bands:
+
+| Dimension total | Band |
+| --- | --- |
+| 10–23 | Lower |
+| 24–36 | Moderate |
+| 37–50 | Higher |
+
+These cut-offs are simple educational bands we chose ourselves. They are not norms, not percentiles and not a clinical threshold, and they have not been validated against a reference group. A total near a boundary (for example 23 versus 24, or 36 versus 37) could easily land on the other side on a different day, so treat the bands as a rough guide to where your answers sit, not as a label.
 
 <Callout>
 Measurement error is part of every questionnaire. Treat small differences between scores, or between two attempts, as noise rather than meaningful change.
@@ -86,4 +96,4 @@ Measurement error is part of every questionnaire. Treat small differences betwee
 
 ## Why scores from different tests don't match
 
-If you take several Big Five tests, expect your results to differ somewhat. Tests use different statements, lengths, response scales and scoring formats, and some report percentiles against different norm groups. Look at the overall pattern, meaning which dimensions are relatively high or low for you, rather than at the exact numbers.
+If you take several Big Five tests, expect your results to differ somewhat. Tests use different statements, lengths, response scales and scoring formats, and some report percentiles against different norm groups, while ours reports raw totals and simple bands. Look at the overall pattern, meaning which dimensions are relatively high or low for you, rather than at the exact numbers.

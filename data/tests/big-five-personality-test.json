@@ -1,0 +1,15 @@
+{
+  "slug": "big-five-personality-test",
+  "title": "Big Five Personality Test (IPIP-based)",
+  "category": "personality",
+  "model": "big-five",
+  "questionCount": 50,
+  "estimatedMinutes": 10,
+  "format": "trait-scores",
+  "result": "A score for each of the five Big Five traits, with a short explanation of what each score means.",
+  "basis": "The 50-item IPIP Big-Five Factor Markers from the public-domain International Personality Item Pool. A published research item set, but our test has not been independently validated, so treat results as a starting point for reflection.",
+  "rooquiz": {
+    "token": "4k9p4rcz",
+    "utmSource": "atlas"
+  }
+}

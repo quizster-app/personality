@@ -61,6 +61,8 @@ export const frontmatterSchema = z.object({
   faq: z.array(faqItem).default([]),
   /** Short label shown above the title, e.g. "Trait model". */
   eyebrow: z.string().optional(),
+  /** Only "published" pages are indexable and listed in the sitemap; others are built with noindex. Defaults to published. */
+  status: z.enum(["draft", "review", "published"]).default("published"),
 });
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 

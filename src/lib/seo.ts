@@ -5,20 +5,22 @@ import type { Entry } from "./content";
 interface PageMeta {
   title: string;
   description: string;
-  /** Site path, e.g. "/tests/big-five-test/". */
+  /** Site path, e.g. "/tests/big-five-personality-test/". */
   path: string;
   type?: "website" | "article";
   publishedAt?: string;
   updatedAt?: string;
+  noindex?: boolean;
 }
 
 /** Per-page metadata: unique title/description, canonical URL, Open Graph and Twitter cards. */
-export function buildMetadata({ title, description, path, type = "website", publishedAt, updatedAt }: PageMeta): Metadata {
+export function buildMetadata({ title, description, path, type = "website", publishedAt, updatedAt, noindex }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type,
       url,
@@ -41,6 +43,7 @@ export function entryMetadata(entry: Entry): Metadata {
     type: entry.section === "pages" ? "website" : "article",
     publishedAt: fm.publishedAt,
     updatedAt: fm.updatedAt,
+    noindex: fm.status !== "published",
   });
 }
 

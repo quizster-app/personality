@@ -181,6 +181,18 @@ function buildRegistry(): Registry {
       }
     }
   }
+
+  // Published pages must not contain dead internal links (a link to a page that is not built).
+  const knownPaths = new Set<string>(["/", "/tests/", "/models/", "/traits/", "/articles/", "/sources/"]);
+  for (const map of entries.values()) for (const e of map.values()) knownPaths.add(e.href);
+  for (const [section, map] of entries) {
+    for (const entry of map.values()) {
+      if (entry.frontmatter.status !== "published") continue;
+      for (const m of entry.body.matchAll(/\]\((\/[^)#\s]*)/g)) {
+        if (!knownPaths.has(m[1])) problems.push(`content/${section}/${entry.slug}.mdx: dead internal link ${m[1]}`);
+      }
+    }
+  }
   if (problems.length > 0) throw new ContentError(problems);
   return { sources, entries, tests };
 }

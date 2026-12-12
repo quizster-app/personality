@@ -4,6 +4,12 @@
  */
 export const SITE_URL = "https://personality.quizster.app";
 
+/**
+ * RooQuiz inline embeds are verified to load on a third-party origin (T-023, 2026-12-12).
+ * When false, test pages show only the outbound "Take the test on RooQuiz" link.
+ */
+export const EMBED_VERIFIED = true;
+
 export const site = {
   name: "Quizster Personality",
   shortName: "Personality",
