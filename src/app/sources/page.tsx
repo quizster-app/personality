@@ -22,7 +22,7 @@ export default function Page() {
       <Breadcrumbs crumbs={[{ name: "Home", href: "/" }, { name: title, href: "/sources/" }]} />
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
       <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{description}</p>
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-8 max-w-none">
         <p>
           Every test and guide on this site lists the sources it relies on. We prefer, in this order: the original questionnaire
           or item pool published by its authors; peer-reviewed research; and only then reputable secondary references. We use
@@ -35,7 +35,7 @@ export default function Page() {
         </p>
       </div>
       {(["official", "academic", "secondary"] as const).map((type) => (
-        <SourceList key={type} heading={typeLabel[type]} sources={sources.filter((s) => s.type === type)} />
+        <SourceList key={type} id={`sources-${type}`} heading={typeLabel[type]} sources={sources.filter((s) => s.type === type)} />
       ))}
     </div>
   );

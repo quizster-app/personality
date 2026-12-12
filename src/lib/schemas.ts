@@ -59,6 +59,26 @@ export const frontmatterSchema = z.object({
   sources: z.array(slug).default([]),
   related: z.array(contentRef).default([]),
   faq: z.array(faqItem).default([]),
+  /**
+   * Optional 3-5 short bullets: "In brief" on trait pages, "Key takeaways" elsewhere.
+   * Written by the content team; the block is not rendered when this is absent.
+   */
+  takeaways: z.array(z.string().min(10).max(220)).min(3).max(5).optional(),
+  /**
+   * Optional at-a-glance facts for test pages (facts bar). Each is a short phrase;
+   * a missing field is simply not shown.
+   */
+  facts: z
+    .object({
+      /** Question format, e.g. "Multiple choice". */
+      format: z.string().min(2).max(40).optional(),
+      /** Pacing, e.g. "At your own pace". */
+      pace: z.string().min(2).max(40).optional(),
+      /** Where the items come from, e.g. "IPIP-based". */
+      basis: z.string().min(2).max(40).optional(),
+    })
+    .strict()
+    .optional(),
   /** Short label shown above the title, e.g. "Trait model". */
   eyebrow: z.string().optional(),
   /** Only "published" pages are indexable and listed in the sitemap; others are built with noindex. Defaults to published. */
