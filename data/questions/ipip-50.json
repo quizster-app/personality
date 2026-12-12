@@ -1,0 +1,312 @@
+{
+  "id": "ipip-50",
+  "name": "IPIP Big-Five Factor Markers (50-item version)",
+  "sources": [
+    "ipip-50-sample",
+    "goldberg-1992",
+    "ipip"
+  ],
+  "license": "Public domain (International Personality Item Pool)",
+  "items": [
+    {
+      "id": "q01",
+      "text": "Am the life of the party.",
+      "dimension": "extraversion",
+      "keyed": "+"
+    },
+    {
+      "id": "q02",
+      "text": "Feel little concern for others.",
+      "dimension": "agreeableness",
+      "keyed": "-"
+    },
+    {
+      "id": "q03",
+      "text": "Am always prepared.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q04",
+      "text": "Get stressed out easily.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q05",
+      "text": "Have a rich vocabulary.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q06",
+      "text": "Don't talk a lot.",
+      "dimension": "extraversion",
+      "keyed": "-"
+    },
+    {
+      "id": "q07",
+      "text": "Am interested in people.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q08",
+      "text": "Leave my belongings around.",
+      "dimension": "conscientiousness",
+      "keyed": "-"
+    },
+    {
+      "id": "q09",
+      "text": "Am relaxed most of the time.",
+      "dimension": "emotional-stability",
+      "keyed": "+"
+    },
+    {
+      "id": "q10",
+      "text": "Have difficulty understanding abstract ideas.",
+      "dimension": "intellect-imagination",
+      "keyed": "-"
+    },
+    {
+      "id": "q11",
+      "text": "Feel comfortable around people.",
+      "dimension": "extraversion",
+      "keyed": "+"
+    },
+    {
+      "id": "q12",
+      "text": "Insult people.",
+      "dimension": "agreeableness",
+      "keyed": "-"
+    },
+    {
+      "id": "q13",
+      "text": "Pay attention to details.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q14",
+      "text": "Worry about things.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q15",
+      "text": "Have a vivid imagination.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q16",
+      "text": "Keep in the background.",
+      "dimension": "extraversion",
+      "keyed": "-"
+    },
+    {
+      "id": "q17",
+      "text": "Sympathize with others' feelings.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q18",
+      "text": "Make a mess of things.",
+      "dimension": "conscientiousness",
+      "keyed": "-"
+    },
+    {
+      "id": "q19",
+      "text": "Seldom feel blue.",
+      "dimension": "emotional-stability",
+      "keyed": "+"
+    },
+    {
+      "id": "q20",
+      "text": "Am not interested in abstract ideas.",
+      "dimension": "intellect-imagination",
+      "keyed": "-"
+    },
+    {
+      "id": "q21",
+      "text": "Start conversations.",
+      "dimension": "extraversion",
+      "keyed": "+"
+    },
+    {
+      "id": "q22",
+      "text": "Am not interested in other people's problems.",
+      "dimension": "agreeableness",
+      "keyed": "-"
+    },
+    {
+      "id": "q23",
+      "text": "Get chores done right away.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q24",
+      "text": "Am easily disturbed.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q25",
+      "text": "Have excellent ideas.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q26",
+      "text": "Have little to say.",
+      "dimension": "extraversion",
+      "keyed": "-"
+    },
+    {
+      "id": "q27",
+      "text": "Have a soft heart.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q28",
+      "text": "Often forget to put things back in their proper place.",
+      "dimension": "conscientiousness",
+      "keyed": "-"
+    },
+    {
+      "id": "q29",
+      "text": "Get upset easily.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q30",
+      "text": "Do not have a good imagination.",
+      "dimension": "intellect-imagination",
+      "keyed": "-"
+    },
+    {
+      "id": "q31",
+      "text": "Talk to a lot of different people at parties.",
+      "dimension": "extraversion",
+      "keyed": "+"
+    },
+    {
+      "id": "q32",
+      "text": "Am not really interested in others.",
+      "dimension": "agreeableness",
+      "keyed": "-"
+    },
+    {
+      "id": "q33",
+      "text": "Like order.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q34",
+      "text": "Change my mood a lot.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q35",
+      "text": "Am quick to understand things.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q36",
+      "text": "Don't like to draw attention to myself.",
+      "dimension": "extraversion",
+      "keyed": "-"
+    },
+    {
+      "id": "q37",
+      "text": "Take time out for others.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q38",
+      "text": "Shirk my duties.",
+      "dimension": "conscientiousness",
+      "keyed": "-"
+    },
+    {
+      "id": "q39",
+      "text": "Have frequent mood swings.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q40",
+      "text": "Use difficult words.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q41",
+      "text": "Don't mind being the center of attention.",
+      "dimension": "extraversion",
+      "keyed": "+"
+    },
+    {
+      "id": "q42",
+      "text": "Feel others' emotions.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q43",
+      "text": "Follow a schedule.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q44",
+      "text": "Get irritated easily.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q45",
+      "text": "Spend time reflecting on things.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    },
+    {
+      "id": "q46",
+      "text": "Am quiet around strangers.",
+      "dimension": "extraversion",
+      "keyed": "-"
+    },
+    {
+      "id": "q47",
+      "text": "Make people feel at ease.",
+      "dimension": "agreeableness",
+      "keyed": "+"
+    },
+    {
+      "id": "q48",
+      "text": "Am exacting in my work.",
+      "dimension": "conscientiousness",
+      "keyed": "+"
+    },
+    {
+      "id": "q49",
+      "text": "Often feel blue.",
+      "dimension": "emotional-stability",
+      "keyed": "-"
+    },
+    {
+      "id": "q50",
+      "text": "Am full of ideas.",
+      "dimension": "intellect-imagination",
+      "keyed": "+"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "big-five-test",
+  "title": "Big Five Personality Test",
+  "model": "big-five",
+  "questionnaire": "ipip-50",
+  "estimatedMinutes": 8,
+  "instructions": "Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, compared with other people you know of roughly your age. There are no right or wrong answers.",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "options": [
+      { "value": 1, "label": "Very inaccurate" },
+      { "value": 2, "label": "Moderately inaccurate" },
+      { "value": 3, "label": "Neither accurate nor inaccurate" },
+      { "value": 4, "label": "Moderately accurate" },
+      { "value": 5, "label": "Very accurate" }
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "extraversion",
+      "name": "Extraversion",
+      "short": "Energy drawn from social contact, talkativeness and assertiveness.",
+      "traitRef": "traits/extraversion"
+    },
+    {
+      "id": "agreeableness",
+      "name": "Agreeableness",
+      "short": "Warmth, consideration and interest in other people's needs."
+    },
+    {
+      "id": "conscientiousness",
+      "name": "Conscientiousness",
+      "short": "Organization, reliability and follow-through on tasks."
+    },
+    {
+      "id": "emotional-stability",
+      "name": "Emotional Stability",
+      "alsoKnownAs": "the reverse of Neuroticism",
+      "short": "Calmness and steadiness of mood under everyday pressure."
+    },
+    {
+      "id": "intellect-imagination",
+      "name": "Intellect / Imagination",
+      "alsoKnownAs": "Openness to Experience",
+      "short": "Curiosity, imagination and interest in ideas."
+    }
+  ],
+  "bands": [
+    { "id": "low", "label": "Lower", "minPercent": 0 },
+    { "id": "mid", "label": "Moderate", "minPercent": 40 },
+    { "id": "high", "label": "Higher", "minPercent": 61 }
+  ],
+  "itemsPerPage": 5
+}

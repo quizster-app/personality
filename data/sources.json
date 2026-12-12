@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ipip",
+    "title": "International Personality Item Pool: A Scientific Collaboratory for the Development of Advanced Measures of Personality Traits and Other Individual Differences",
+    "label": "IPIP",
+    "authors": [
+      "Oregon Research Institute"
+    ],
+    "url": "https://ipip.ori.org/",
+    "type": "official",
+    "license": "Public domain",
+    "note": "States that IPIP items and scales may be copied, edited, translated or used for any purpose without permission or fee.",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "ipip-50-sample",
+    "title": "Administering IPIP Measures, with a 50-item Sample Questionnaire",
+    "label": "IPIP 50-item questionnaire",
+    "authors": [
+      "Oregon Research Institute"
+    ],
+    "url": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+    "type": "official",
+    "license": "Public domain",
+    "note": "Source of the 50 items, their factor assignments and keying, the instructions and the five response options used in our Big Five test.",
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "goldberg-1992",
+    "title": "The development of markers for the Big-Five factor structure",
+    "authors": [
+      "Goldberg, L. R."
+    ],
+    "year": 1992,
+    "publisher": "Psychological Assessment, 4(1), 26–42",
+    "doi": "10.1037/1040-3590.4.1.26",
+    "type": "academic"
+  },
+  {
+    "id": "goldberg-1999",
+    "title": "A broad-bandwidth, public domain, personality inventory measuring the lower-level facets of several five-factor models",
+    "authors": [
+      "Goldberg, L. R."
+    ],
+    "year": 1999,
+    "publisher": "In I. Mervielde, I. Deary, F. De Fruyt & F. Ostendorf (Eds.), Personality Psychology in Europe (Vol. 7, pp. 7–28). Tilburg University Press",
+    "url": "https://ipip.ori.org/",
+    "type": "academic"
+  },
+  {
+    "id": "goldberg-2006",
+    "title": "The international personality item pool and the future of public-domain personality measures",
+    "authors": [
+      "Goldberg, L. R.",
+      "Johnson, J. A.",
+      "Eber, H. W.",
+      "Hogan, R.",
+      "Ashton, M. C.",
+      "Cloninger, C. R.",
+      "Gough, H. G."
+    ],
+    "year": 2006,
+    "publisher": "Journal of Research in Personality, 40(1), 84–96",
+    "doi": "10.1016/j.jrp.2005.08.007",
+    "type": "academic"
+  },
+  {
+    "id": "mccrae-john-1992",
+    "title": "An introduction to the five-factor model and its applications",
+    "authors": [
+      "McCrae, R. R.",
+      "John, O. P."
+    ],
+    "year": 1992,
+    "publisher": "Journal of Personality, 60(2), 175–215",
+    "doi": "10.1111/j.1467-6494.1992.tb00970.x",
+    "type": "academic"
+  },
+  {
+    "id": "donnellan-2006",
+    "title": "The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality",
+    "authors": [
+      "Donnellan, M. B.",
+      "Oswald, F. L.",
+      "Baird, B. M.",
+      "Lucas, R. E."
+    ],
+    "year": 2006,
+    "publisher": "Psychological Assessment, 18(2), 192–203",
+    "doi": "10.1037/1040-3590.18.2.192",
+    "type": "academic"
+  },
+  {
+    "id": "soto-2019",
+    "title": "How replicable are links between personality traits and consequential life outcomes? The Life Outcomes of Personality Replication Project",
+    "authors": [
+      "Soto, C. J."
+    ],
+    "year": 2019,
+    "publisher": "Psychological Science, 30(5), 711–727",
+    "doi": "10.1177/0956797619831612",
+    "type": "academic"
+  }
+]
