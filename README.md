@@ -10,7 +10,7 @@ Fully static: `next build` exports HTML to `out/`, hosted on Cloudflare Pages. N
 | `pnpm dev` | Local dev server (site search is unavailable in dev) |
 | `pnpm build` | Static export to `out/` + Pagefind search index in `out/pagefind/` |
 | `pnpm preview` | Serve `out/` locally to check the real build |
-| `pnpm test` | Vitest: scoring engine + content validation |
+| `pnpm test` | Vitest: content validation and merge rules |
 | `pnpm typecheck` / `pnpm lint` | TypeScript and ESLint |
 
 ## How it fits together

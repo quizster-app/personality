@@ -35,7 +35,7 @@ export default function Home() {
   const tests = getTests();
   const models = getEntries("models");
   const guides = [...getEntries("traits"), ...getEntries("articles")].slice(0, 6);
-  const featured = tests.find((t) => t.definition.slug === "big-five-test") ?? tests[0];
+  const featured = tests.find((t) => t.definition.slug === "big-five-personality-test") ?? tests[0];
 
   return (
     <>

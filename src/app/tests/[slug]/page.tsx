@@ -5,6 +5,7 @@ import { Callout } from "@/components/content/callout";
 import { Card } from "@/components/ui/card";
 import { getEntry, getTest, getTests } from "@/lib/content";
 import type { TestDefinition } from "@/lib/schemas";
+import { EMBED_VERIFIED } from "@/config/site";
 import { entryMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -84,12 +85,25 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
               research-based personality measure.
             </Callout>
           )}
-          <RooQuizEmbed
-            token={definition.rooquiz.token}
-            scriptSrc={definition.rooquiz.scriptSrc}
-            utmSource={definition.rooquiz.utmSource}
-            title={definition.title}
-          />
+          {EMBED_VERIFIED ? (
+            <RooQuizEmbed
+              token={definition.rooquiz.token}
+              scriptSrc={definition.rooquiz.scriptSrc}
+              utmSource={definition.rooquiz.utmSource}
+              title={definition.title}
+            />
+          ) : null}
+          <p className="mt-4 text-sm text-muted-foreground">
+            {EMBED_VERIFIED ? "Having trouble loading the test? " : ""}
+            <a
+              href={`${new URL(definition.rooquiz.scriptSrc).origin}/a/${definition.rooquiz.token}?utm_source=${definition.rooquiz.utmSource}&utm_medium=site&utm_campaign=${definition.model ?? "tests"}&utm_content=fallback`}
+              rel="noopener"
+              className="text-primary underline underline-offset-4"
+            >
+              Open the test on RooQuiz
+            </a>
+            .
+          </p>
         </>
       }
     />
