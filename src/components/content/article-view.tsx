@@ -16,6 +16,8 @@ export async function ArticleView({
   aside,
   lead,
   afterBody,
+  headerExtra,
+  showDates = true,
 }: {
   entry: Entry;
   crumbs: Crumb[];
@@ -23,6 +25,10 @@ export async function ArticleView({
   /** Rendered between the header and the body, e.g. an interactive test. */
   lead?: ReactNode;
   afterBody?: ReactNode;
+  /** Rendered inside the header after the description, e.g. a facts bar. */
+  headerExtra?: ReactNode;
+  /** Set false to hide the "Updated / Reviewed" line (test pages). */
+  showDates?: boolean;
 }) {
   const fm = entry.frontmatter;
   const isPage = entry.section === "pages";
@@ -44,10 +50,13 @@ export async function ArticleView({
               {fm.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{fm.description}</p>
-            <p className="mt-4 text-sm text-muted-foreground" data-pagefind-ignore>
-              Updated {formatDate(fm.updatedAt)}
-              {fm.reviewedAt && <> · Reviewed {formatDate(fm.reviewedAt)}</>}
-            </p>
+            {headerExtra}
+            {showDates && (
+              <p className="mt-4 text-sm text-muted-foreground" data-pagefind-ignore>
+                Updated {formatDate(fm.updatedAt)}
+                {fm.reviewedAt && <> · Reviewed {formatDate(fm.reviewedAt)}</>}
+              </p>
+            )}
           </header>
           {lead && (
             <div className="mb-12" data-pagefind-ignore>
