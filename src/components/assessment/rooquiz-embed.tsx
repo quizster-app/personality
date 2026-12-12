@@ -42,13 +42,25 @@ export function RooQuizEmbed({
     el.querySelector("iframe")?.addEventListener("load", () => setLoaded(true), { once: true });
   }, [token, utmSource]);
 
+  const openHref = `${new URL(scriptSrc).origin}/a/${token}?utm_source=${utmSource}&utm_medium=site&utm_content=embed-header`;
+
   return (
-    <section aria-label={title} id="take-the-test" className="scroll-mt-24">
-      <div className="relative min-h-[480px]">
+    <section
+      aria-label={title}
+      id="take-the-test"
+      className="scroll-mt-24 overflow-hidden rounded-lg border border-border bg-card shadow-(--shadow-lift)"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-primary-tint px-5 py-3 text-[0.9375rem] font-semibold text-primary">
+        <span>Take the test here · answers are scored on RooQuiz</span>
+        <a href={openHref} target="_blank" rel="noopener" className="underline underline-offset-4">
+          Open in a new page ↗
+        </a>
+      </div>
+      <div className="relative min-h-[640px] sm:min-h-[560px]">
         {!loaded && (
           <div
             role="status"
-            className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card text-sm text-muted-foreground"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-card text-[0.9375rem] text-muted-foreground"
           >
             <span aria-hidden className="size-6 animate-spin rounded-full border-2 border-muted border-t-primary" />
             Loading the test…
@@ -56,6 +68,9 @@ export function RooQuizEmbed({
         )}
         <div ref={containerRef} className={loaded ? "" : "opacity-0"} />
       </div>
+      <p className="border-t border-border px-5 py-3 text-[0.8125rem] text-muted-foreground">
+        Your answers go to RooQuiz, which hosts this test. Results are for self-reflection and are not a diagnosis.
+      </p>
       <noscript>
         <p className="rounded-lg border border-border p-4 text-sm">
           This test needs JavaScript.{" "}

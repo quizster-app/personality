@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { RooQuizEmbed } from "@/components/assessment/rooquiz-embed";
 import { ArticleView } from "@/components/content/article-view";
 import { Callout } from "@/components/content/callout";
+import { FactsBar } from "@/components/content/facts-bar";
+import { Disclaimer } from "@/components/ui/disclaimer";
 import { Card } from "@/components/ui/card";
 import { getEntry, getTest, getTests } from "@/lib/content";
 import type { TestDefinition } from "@/lib/schemas";
@@ -19,11 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/tests/[slug]">) {
   return test ? entryMetadata(test.entry) : {};
 }
 
-const formatLabel: Record<TestDefinition["format"], string> = {
-  "trait-scores": "Score on each dimension",
-  type: "Matched to one result type",
-  knowledge: "Right/wrong answers, total score",
-  "ai-report": "Personal report written by AI",
+const formatShort: Record<TestDefinition["format"], string> = {
+  "trait-scores": "Trait scores",
+  type: "One result type",
+  knowledge: "Scored quiz",
+  "ai-report": "AI-written report",
 };
 
 export default async function Page({ params }: PageProps<"/tests/[slug]">) {
@@ -36,16 +38,6 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
     <Card className="p-5 text-sm">
       <p className="font-semibold">About this test</p>
       <dl className="mt-3 space-y-3">
-        <div>
-          <dt className="text-muted-foreground">Length</dt>
-          <dd>
-            {definition.questionCount} questions · about {definition.estimatedMinutes} minutes
-          </dd>
-        </div>
-        <div>
-          <dt className="text-muted-foreground">How results work</dt>
-          <dd>{formatLabel[definition.format]}</dd>
-        </div>
         <div>
           <dt className="text-muted-foreground">You get</dt>
           <dd>{definition.result}</dd>
@@ -77,6 +69,17 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
         { name: entry.frontmatter.title, href: entry.href },
       ]}
       aside={methodology}
+      showDates={false}
+      headerExtra={
+        <FactsBar
+          items={[
+            { label: "Questions", value: String(definition.questionCount) },
+            { label: "Time", value: `~${definition.estimatedMinutes} min` },
+            { label: "Price", value: "Free" },
+            { label: "Result", value: formatShort[definition.format] },
+          ]}
+        />
+      }
       lead={
         <>
           {definition.category === "fun" && (
@@ -93,6 +96,7 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
               title={definition.title}
             />
           ) : null}
+          <Disclaimer className="mt-4" />
           <p className="mt-4 text-sm text-muted-foreground">
             {EMBED_VERIFIED ? "Having trouble loading the test? " : ""}
             <a
