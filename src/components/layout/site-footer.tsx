@@ -22,7 +22,7 @@ function Column({ title, items }: { title: string; items: readonly { href: strin
 export function SiteFooter() {
   return (
     <footer className="mt-24 bg-dark text-on-dark">
-      <div className="mx-auto max-w-[1120px] px-[var(--gutter)] py-12">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo onDark />

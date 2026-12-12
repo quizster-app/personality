@@ -73,7 +73,7 @@ export function HeaderNav({ search }: { search: React.ReactNode }) {
         hidden={!open}
         className="absolute inset-x-0 top-full border-b border-border bg-background px-4 pb-4 pt-2 shadow-(--shadow-lift) min-[860px]:hidden"
       >
-        <ul className="mx-auto max-w-[1120px]">
+        <ul className="mx-auto max-w-6xl">
           {site.nav.map((item) => {
             const active = isActive(pathname, item.href);
             return (

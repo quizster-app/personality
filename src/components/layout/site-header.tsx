@@ -5,7 +5,7 @@ import { SiteSearch } from "./site-search";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="relative mx-auto flex h-17 max-w-[1120px] items-center gap-4 px-[var(--gutter)]">
+      <div className="relative mx-auto flex h-17 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Logo />
         <HeaderNav search={<SiteSearch />} />
       </div>
