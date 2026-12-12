@@ -8,20 +8,20 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <nav aria-label="Breadcrumb" className="mb-6 text-[0.9375rem] text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <ol className="flex flex-nowrap items-center gap-x-2 gap-y-1 sm:flex-wrap">
           {crumbs.map((crumb, i) => {
             const last = i === crumbs.length - 1;
             const beforeLast = i === crumbs.length - 2;
             const hideOnMobile = i < crumbs.length - 2;
             return (
-              <li key={crumb.href} className={`items-center gap-2 ${hideOnMobile ? "hidden sm:flex" : "flex"}`}>
+              <li key={crumb.href} className={`items-center gap-2 ${last ? "min-w-0" : "shrink-0"} ${hideOnMobile ? "hidden sm:flex" : "flex"}`}>
                 {i > 0 && (
                   <span aria-hidden className={`text-line-strong ${beforeLast ? "hidden sm:inline" : ""}`}>
                     {"/"}
                   </span>
                 )}
                 {last ? (
-                  <span aria-current="page" className="font-semibold text-foreground">
+                  <span aria-current="page" className="truncate font-semibold text-foreground sm:overflow-visible sm:whitespace-normal">
                     {crumb.name}
                   </span>
                 ) : (

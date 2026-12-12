@@ -77,6 +77,9 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
             { label: "Time", value: `~${definition.estimatedMinutes} min` },
             { label: "Price", value: "Free" },
             { label: "Result", value: formatShort[definition.format] },
+            { label: "Format", value: entry.frontmatter.facts?.format },
+            { label: "Pace", value: entry.frontmatter.facts?.pace },
+            { label: "Basis", value: entry.frontmatter.facts?.basis },
           ]}
         />
       }
