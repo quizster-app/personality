@@ -27,10 +27,16 @@ export const site = {
     { href: "/sources/", label: "Sources" },
   ],
   footer: [
-    { href: "/about/", label: "About" },
-    { href: "/editorial-policy/", label: "Editorial policy" },
     { href: "/sources/", label: "Sources & methodology" },
+    { href: "/editorial-policy/", label: "Editorial policy" },
+    { href: "/about/", label: "About" },
   ],
+  popularTests: [
+    { href: "/tests/big-five-personality-test/", label: "Big Five test" },
+    { href: "/tests/16-personality-types-test/", label: "16 Types test" },
+    { href: "/tests/disc-personality-test/", label: "DISC test" },
+  ],
+  cta: { href: "/tests/", label: "Take a free test" },
 } as const;
 
 /** Builds an absolute URL for a site path, always with a trailing slash for pages. */

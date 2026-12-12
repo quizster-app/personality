@@ -1,65 +1,85 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@import "./tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.02 265);
-  --card: oklch(1 0 0);
-  --muted: oklch(0.967 0.005 265);
-  --muted-foreground: oklch(0.5 0.02 265);
-  --border: oklch(0.92 0.006 265);
-  --primary: oklch(0.52 0.2 275);
-  --primary-foreground: oklch(0.99 0 0);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.17 0.015 265);
-    --foreground: oklch(0.95 0.005 265);
-    --card: oklch(0.2 0.015 265);
-    --muted: oklch(0.25 0.015 265);
-    --muted-foreground: oklch(0.7 0.015 265);
-    --border: oklch(0.3 0.015 265);
-    --primary: oklch(0.72 0.15 275);
-    --primary-foreground: oklch(0.17 0.015 265);
-  }
-}
-
+/* v1 is light-only: no prefers-color-scheme overrides. Tokens live in tokens.css. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-muted: var(--sand);
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--sand-line);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary-foreground: #fff;
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-note: var(--note-bg);
+  --color-note-foreground: var(--note-text);
+  --color-line-strong: var(--line-strong);
+  --color-dark: var(--dark);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-mute: var(--on-dark-mute);
+  --color-trait-o: var(--trait-o);
+  --color-trait-c: var(--trait-c);
+  --color-trait-e: var(--trait-e);
+  --color-trait-a: var(--trait-a);
+  --color-trait-n: var(--trait-n);
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  .prose {
-    --tw-prose-body: var(--foreground);
-    --tw-prose-headings: var(--foreground);
-    --tw-prose-bold: var(--foreground);
-    --tw-prose-links: var(--primary);
-    --tw-prose-bullets: var(--muted-foreground);
-    --tw-prose-counters: var(--muted-foreground);
-    --tw-prose-quotes: var(--foreground);
-    --tw-prose-th-borders: var(--border);
-    --tw-prose-td-borders: var(--border);
-    --tw-prose-hr: var(--border);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    line-height: var(--lh-snug);
+  }
+  h1 {
+    line-height: var(--lh-tight);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-soft);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-mute);
+  --tw-prose-bullets: var(--ink-mute);
+  --tw-prose-hr: var(--sand-line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--ink-mute);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--sand-line);
+  --tw-prose-td-borders: var(--sand-line);
 }
