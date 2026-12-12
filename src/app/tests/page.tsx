@@ -1,4 +1,6 @@
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { FilterChips } from "@/components/content/filter-chips";
+import { Disclaimer } from "@/components/ui/disclaimer";
 import { TestGrid } from "@/components/content/test-grid";
 import { getTests } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -19,8 +21,16 @@ export default function Page() {
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
 
-      <section aria-labelledby="personality-tests" className="mt-12">
-        <h2 id="personality-tests" className="text-2xl font-bold tracking-tight">
+      <FilterChips
+        items={[
+          { href: "/tests/", label: "All", current: true },
+          { href: "#personality-tests", label: "Personality" },
+          ...(fun.length > 0 ? [{ href: "#fun-quizzes", label: "Fun & AI" }] : []),
+        ]}
+      />
+
+      <section aria-labelledby="personality-tests" className="mt-8 scroll-mt-24">
+        <h2 id="personality-tests" className="text-2xl font-semibold">
           Personality tests
         </h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -30,8 +40,8 @@ export default function Page() {
       </section>
 
       {fun.length > 0 && (
-        <section aria-labelledby="fun-quizzes" className="mt-16">
-          <h2 id="fun-quizzes" className="text-2xl font-bold tracking-tight">
+        <section aria-labelledby="fun-quizzes" className="mt-16 scroll-mt-24">
+          <h2 id="fun-quizzes" className="text-2xl font-semibold">
             Fun & AI quizzes
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -40,6 +50,8 @@ export default function Page() {
           <TestGrid tests={fun} />
         </section>
       )}
+
+      <Disclaimer className="mt-16" />
     </div>
   );
 }
