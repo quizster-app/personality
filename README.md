@@ -46,7 +46,18 @@ src/lib/assessment/            Pure scoring and report building (unit-tested)
 
 ## Deploying to Cloudflare Pages
 
-1. Create a Pages project from this Git repository.
-2. Build command `pnpm build`, build output directory `out`, Node.js 20 or later.
-3. Add the custom domain `personality.quizster.app` (with DNS on Cloudflare, the CNAME is created automatically).
-4. In Google Search Console, use a domain property for `quizster.app` and submit `https://personality.quizster.app/sitemap.xml`.
+Deploys run from GitHub Actions (`.github/workflows/deploy.yml`) using Wrangler direct upload to the Pages project
+`quizster-personality`. Each run tests, lints, typechecks and builds first. Pushes to `main` deploy to production,
+and pull requests get a preview deployment for their branch.
+
+One-time setup:
+
+1. Create the Pages project. Do this in the dashboard (Workers & Pages → Create → Pages → Upload assets, name
+   `quizster-personality`) or **in your own terminal** with
+   `pnpm wrangler pages project create quizster-personality --production-branch=main`.
+   When Wrangler detects an AI coding agent, it redirects this command to Workers.
+2. Create a Cloudflare API token with the **Account → Cloudflare Pages → Edit** permission.
+3. Add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+   (`gh secret set CLOUDFLARE_API_TOKEN`, `gh secret set CLOUDFLARE_ACCOUNT_ID`).
+4. In the Pages project, add the custom domain `personality.quizster.app`.
+5. In Google Search Console, use a domain property for `quizster.app` and submit `https://personality.quizster.app/sitemap.xml`.
