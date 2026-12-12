@@ -9,11 +9,26 @@
     "min": 1,
     "max": 5,
     "options": [
-      { "value": 1, "label": "Very inaccurate" },
-      { "value": 2, "label": "Moderately inaccurate" },
-      { "value": 3, "label": "Neither accurate nor inaccurate" },
-      { "value": 4, "label": "Moderately accurate" },
-      { "value": 5, "label": "Very accurate" }
+      {
+        "value": 1,
+        "label": "Very inaccurate"
+      },
+      {
+        "value": 2,
+        "label": "Moderately inaccurate"
+      },
+      {
+        "value": 3,
+        "label": "Neither accurate nor inaccurate"
+      },
+      {
+        "value": 4,
+        "label": "Moderately accurate"
+      },
+      {
+        "value": 5,
+        "label": "Very accurate"
+      }
     ]
   },
   "dimensions": [
@@ -26,30 +41,46 @@
     {
       "id": "agreeableness",
       "name": "Agreeableness",
-      "short": "Warmth, consideration and interest in other people's needs."
+      "short": "Warmth, consideration and interest in other people's needs.",
+      "traitRef": "traits/agreeableness"
     },
     {
       "id": "conscientiousness",
       "name": "Conscientiousness",
-      "short": "Organization, reliability and follow-through on tasks."
+      "short": "Organization, reliability and follow-through on tasks.",
+      "traitRef": "traits/conscientiousness"
     },
     {
       "id": "emotional-stability",
       "name": "Emotional Stability",
       "alsoKnownAs": "the reverse of Neuroticism",
-      "short": "Calmness and steadiness of mood under everyday pressure."
+      "short": "Calmness and steadiness of mood under everyday pressure.",
+      "traitRef": "traits/neuroticism"
     },
     {
       "id": "intellect-imagination",
       "name": "Intellect / Imagination",
       "alsoKnownAs": "Openness to Experience",
-      "short": "Curiosity, imagination and interest in ideas."
+      "short": "Curiosity, imagination and interest in ideas.",
+      "traitRef": "traits/openness"
     }
   ],
   "bands": [
-    { "id": "low", "label": "Lower", "minPercent": 0 },
-    { "id": "mid", "label": "Moderate", "minPercent": 40 },
-    { "id": "high", "label": "Higher", "minPercent": 61 }
+    {
+      "id": "low",
+      "label": "Lower",
+      "minPercent": 0
+    },
+    {
+      "id": "mid",
+      "label": "Moderate",
+      "minPercent": 40
+    },
+    {
+      "id": "high",
+      "label": "Higher",
+      "minPercent": 61
+    }
   ],
   "itemsPerPage": 5
 }

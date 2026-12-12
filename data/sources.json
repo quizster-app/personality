@@ -100,5 +100,62 @@
     "publisher": "Psychological Science, 30(5), 711–727",
     "doi": "10.1177/0956797619831612",
     "type": "academic"
+  },
+  {
+    "id": "johnson-2014",
+    "title": "Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120",
+    "authors": [
+      "Johnson, J. A."
+    ],
+    "year": 2014,
+    "publisher": "Journal of Research in Personality, 51, 78–89",
+    "doi": "10.1016/j.jrp.2014.05.003",
+    "type": "academic"
+  },
+  {
+    "id": "barrick-mount-1991",
+    "title": "The Big Five personality dimensions and job performance: A meta-analysis",
+    "authors": [
+      "Barrick, M. R.",
+      "Mount, M. K."
+    ],
+    "year": 1991,
+    "publisher": "Personnel Psychology, 44(1), 1–26",
+    "doi": "10.1111/j.1744-6570.1991.tb00688.x",
+    "type": "academic"
+  },
+  {
+    "id": "lahey-2009",
+    "title": "Public health significance of neuroticism",
+    "authors": [
+      "Lahey, B. B."
+    ],
+    "year": 2009,
+    "publisher": "American Psychologist, 64(4), 241–256",
+    "doi": "10.1037/a0015309",
+    "type": "academic"
+  },
+  {
+    "id": "poropat-2009",
+    "title": "A meta-analysis of the five-factor model of personality and academic performance",
+    "authors": [
+      "Poropat, A. E."
+    ],
+    "year": 2009,
+    "publisher": "Psychological Bulletin, 135(2), 322–338",
+    "doi": "10.1037/a0014996",
+    "type": "academic"
+  },
+  {
+    "id": "bogg-roberts-2004",
+    "title": "Conscientiousness and health-related behaviors: A meta-analysis of the leading behavioral contributors to mortality",
+    "authors": [
+      "Bogg, T.",
+      "Roberts, B. W."
+    ],
+    "year": 2004,
+    "publisher": "Psychological Bulletin, 130(6), 887–919",
+    "doi": "10.1037/0033-2909.130.6.887",
+    "type": "academic"
   }
 ]
