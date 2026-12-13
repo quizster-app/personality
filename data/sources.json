@@ -447,5 +447,29 @@
     "publisher": "Journal of Personality and Social Psychology, 79(3), 452–468",
     "doi": "10.1037/0022-3514.79.3.452",
     "type": "academic"
+  },
+  {
+    "id": "connor-smith-2007",
+    "title": "Relations between personality and coping: A meta-analysis",
+    "authors": [
+      "Connor-Smith, J. K.",
+      "Flachsbart, C."
+    ],
+    "year": 2007,
+    "publisher": "Journal of Personality and Social Psychology, 93(6), 1080–1107",
+    "doi": "10.1037/0022-3514.93.6.1080",
+    "type": "academic"
+  },
+  {
+    "id": "carver-2010",
+    "title": "Personality and coping",
+    "authors": [
+      "Carver, C. S.",
+      "Connor-Smith, J."
+    ],
+    "year": 2010,
+    "publisher": "Annual Review of Psychology, 61, 679–704",
+    "doi": "10.1146/annurev.psych.093008.100352",
+    "type": "academic"
   }
 ]
