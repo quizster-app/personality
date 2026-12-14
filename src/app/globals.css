@@ -81,3 +81,8 @@
   --tw-prose-th-borders: var(--sand-line);
   --tw-prose-td-borders: var(--sand-line);
 }
+
+/* Long bare URLs in source lists must wrap on narrow screens */
+.prose a {
+  overflow-wrap: anywhere;
+}

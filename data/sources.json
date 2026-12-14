@@ -471,5 +471,120 @@
     "publisher": "Annual Review of Psychology, 61, 679–704",
     "doi": "10.1146/annurev.psych.093008.100352",
     "type": "academic"
+  },
+  {
+    "id": "onet-mini-ip",
+    "title": "O*NET Interest Profiler (Mini-IP and Short Form)",
+    "label": "O*NET Interest Profiler",
+    "authors": [
+      "O*NET Resource Center, USDOL/ETA"
+    ],
+    "url": "https://www.onetcenter.org/IP.html",
+    "type": "official",
+    "license": "CC BY-ND 4.0 (verbatim use)",
+    "note": "Source of the 30-item Mini Interest Profiler used in our Career Interest Test.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "onet-license-tools",
+    "title": "O*NET Career Exploration Tools Content License",
+    "label": "O*NET Tools licence",
+    "authors": [
+      "O*NET Resource Center, USDOL/ETA"
+    ],
+    "url": "https://www.onetcenter.org/license_tools.html",
+    "type": "official",
+    "note": "CC BY-ND 4.0 terms, credit line and trademark notice.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "onet-ip-manual",
+    "title": "O*NET Interest Profiler manual",
+    "label": "O*NET IP manual",
+    "authors": [
+      "O*NET Resource Center, USDOL/ETA"
+    ],
+    "url": "https://www.onetcenter.org/reports/IP_Manual.html",
+    "type": "official",
+    "note": "Scoring: five-point scale scored 0-4; Mini scores 0-20 per type.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "holland-1959",
+    "title": "A theory of vocational choice",
+    "authors": [
+      "Holland, J. L."
+    ],
+    "year": 1959,
+    "publisher": "Journal of Counseling Psychology, 6(1), 35-45",
+    "doi": "10.1037/h0040767",
+    "type": "academic"
+  },
+  {
+    "id": "prediger-1982",
+    "title": "Dimensions underlying Holland's hexagon: Missing link between interests and occupations?",
+    "authors": [
+      "Prediger, D. J."
+    ],
+    "year": 1982,
+    "publisher": "Journal of Vocational Behavior, 21(3), 259-287",
+    "doi": "10.1016/0001-8791(82)90036-7",
+    "type": "academic"
+  },
+  {
+    "id": "ashton-lee-2007",
+    "title": "Empirical, theoretical, and practical advantages of the HEXACO model of personality structure",
+    "authors": [
+      "Ashton, M. C.",
+      "Lee, K."
+    ],
+    "year": 2007,
+    "publisher": "Personality and Social Psychology Review, 11(2), 150-166",
+    "doi": "10.1177/1088868306294907",
+    "type": "academic"
+  },
+  {
+    "id": "ashton-lee-goldberg-2007",
+    "title": "The IPIP-HEXACO scales: An alternative, public-domain measure of the personality constructs in the HEXACO model",
+    "authors": [
+      "Ashton, M. C.",
+      "Lee, K.",
+      "Goldberg, L. R."
+    ],
+    "year": 2007,
+    "publisher": "Personality and Individual Differences, 42(8), 1515-1526",
+    "doi": "10.1016/j.paid.2006.10.027",
+    "type": "academic"
+  },
+  {
+    "id": "ipip-hexaco-key",
+    "title": "Preliminary IPIP scales for the HEXACO Personality Inventory",
+    "label": "IPIP HEXACO scales",
+    "authors": [
+      "Oregon Research Institute"
+    ],
+    "url": "https://ipip.ori.org/newHEXACO_PI_key.htm",
+    "type": "official",
+    "license": "Public domain",
+    "note": "Facet-level item lists from which our 48-item selection was made.",
+    "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "onet-mini-ip-report",
+    "title": "Development of an O*NET® Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics",
+    "label": "Rounds et al. (2016)",
+    "authors": [
+      "Rounds, J.",
+      "Wee, C. J. M.",
+      "Cao, M.",
+      "Song, C.",
+      "Lewis, P."
+    ],
+    "year": 2016,
+    "publisher": "O*NET Resource Center",
+    "url": "https://www.onetcenter.org/reports/Mini-IP.html",
+    "type": "official",
+    "note": "Source of the 30 Mini-IP items, 5 items per RIASEC scale.",
+    "lastVerified": "2026-12-14"
   }
 ]

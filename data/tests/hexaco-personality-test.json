@@ -1,0 +1,14 @@
+{
+  "slug": "hexaco-personality-test",
+  "title": "HEXACO Personality Test (IPIP-based)",
+  "category": "personality",
+  "questionCount": 48,
+  "estimatedMinutes": 7,
+  "format": "trait-scores",
+  "result": "A score for each of the six HEXACO dimensions, with a short explanation of each.",
+  "basis": "A 48-item selection from public-domain IPIP-HEXACO items. Our selection has no published reliability or validity. Not the HEXACO-PI-R; not for hiring.",
+  "rooquiz": {
+    "token": "hj2ad3tp",
+    "utmSource": "atlas"
+  }
+}
