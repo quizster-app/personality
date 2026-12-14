@@ -586,5 +586,30 @@
     "type": "official",
     "note": "Source of the 30 Mini-IP items, 5 items per RIASEC scale.",
     "lastVerified": "2026-12-14"
+  },
+  {
+    "id": "mbti-origin",
+    "title": "Myers-Briggs and Jung legacy; History of the MBTI",
+    "label": "Myers & Briggs Foundation / The Myers-Briggs Company",
+    "authors": [
+      "The Myers & Briggs Foundation",
+      "The Myers-Briggs Company"
+    ],
+    "url": "https://myersbriggs.org/about-us/myers-briggs-jung-legacy/",
+    "type": "official",
+    "note": "Publisher and foundation pages, used only for the origin of the model. They frame the dates differently (1940s per the company timeline at https://eu.themyersbriggs.com/en/tools/MBTI/Myers-Briggs-history; 1950s-60s per the Foundation), so no single publication year is stated.",
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "mbti-ethics",
+    "title": "MBTI Code of Ethics",
+    "label": "MBTI Code of Ethics",
+    "authors": [
+      "The Myers & Briggs Foundation"
+    ],
+    "url": "https://www.myersbriggs.org/using-type-as-a-professional/mbti-code-of-ethics/",
+    "type": "official",
+    "note": "The Foundation states it is unethical to use MBTI results to screen job applicants. This is the publisher's own position, not independent research.",
+    "lastVerified": "2026-12-15"
   }
 ]
