@@ -1,0 +1,14 @@
+{
+  "slug": "career-interest-test",
+  "title": "Career Interest Test (O*NET Mini Interest Profiler)",
+  "category": "personality",
+  "questionCount": 30,
+  "estimatedMinutes": 5,
+  "format": "trait-scores",
+  "result": "A score for each of six RIASEC interest areas, plus your top-three interest profile.",
+  "basis": "The 30-item O*NET Mini Interest Profiler, used unchanged under CC BY-ND 4.0. Our bands and result text are our own. For exploring interests only, not a basis for career decisions.",
+  "rooquiz": {
+    "token": "h52banyt",
+    "utmSource": "atlas"
+  }
+}
