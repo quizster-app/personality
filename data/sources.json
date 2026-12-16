@@ -623,5 +623,57 @@
     "type": "academic",
     "url": "https://openlibrary.org/works/OL2286509W",
     "note": "Book; catalogue record only. We have not read the original text and rely on secondary summaries for the history of DISC."
+  },
+  {
+    "id": "petrides-2001",
+    "title": "Trait emotional intelligence: Psychometric investigation with reference to established trait taxonomies",
+    "authors": [
+      "Petrides, K. V.",
+      "Furnham, A."
+    ],
+    "year": 2001,
+    "publisher": "European Journal of Personality, 15(6), 425–448",
+    "doi": "10.1002/per.416",
+    "type": "academic"
+  },
+  {
+    "id": "oboyle-2011",
+    "title": "The relation between emotional intelligence and job performance: A meta-analysis",
+    "authors": [
+      "O'Boyle, E. H., Jr.",
+      "Humphrey, R. H.",
+      "Pollack, J. M.",
+      "Hawver, T. H.",
+      "Story, P. A."
+    ],
+    "year": 2011,
+    "publisher": "Journal of Organizational Behavior, 32(5), 788–818",
+    "doi": "10.1002/job.714",
+    "type": "academic"
+  },
+  {
+    "id": "mayer-2008",
+    "title": "Emotional intelligence: New ability or eclectic traits?",
+    "authors": [
+      "Mayer, J. D.",
+      "Salovey, P.",
+      "Caruso, D. R."
+    ],
+    "year": 2008,
+    "publisher": "American Psychologist, 63(6), 503–517",
+    "doi": "10.1037/0003-066x.63.6.503",
+    "type": "academic"
+  },
+  {
+    "id": "goleman-1995",
+    "title": "Emotional Intelligence",
+    "authors": [
+      "Goleman, D."
+    ],
+    "year": 1995,
+    "publisher": "Bantam",
+    "type": "academic",
+    "url": "https://openlibrary.org/works/OL1878267W",
+    "note": "Book; catalogue record only. We have not read it and do not describe its contents beyond its popularising role."
   }
 ]
