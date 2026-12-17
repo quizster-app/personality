@@ -122,6 +122,8 @@ export const testSchema = z.object({
         .default("https://quizster.app/embed.js"),
       /** Recorded with every response so RooQuiz Insights can attribute it to this site. */
       utmSource: z.string().default("personality.quizster.app"),
+      /** Overrides the fallback link's utm_campaign (default: the test's model slug, or "tests"). */
+      utmCampaign: z.string().regex(/^[A-Za-z0-9_-]+$/).optional(),
     })
     .optional(),
 });

@@ -103,7 +103,7 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
           <p className="mt-4 text-sm text-muted-foreground">
             {EMBED_VERIFIED ? "Having trouble loading the test? " : ""}
             <a
-              href={`${new URL(definition.rooquiz.scriptSrc).origin}/a/${definition.rooquiz.token}?utm_source=${definition.rooquiz.utmSource}&utm_medium=site&utm_campaign=${definition.model ?? "tests"}&utm_content=fallback`}
+              href={`${new URL(definition.rooquiz.scriptSrc).origin}/a/${definition.rooquiz.token}?utm_source=${definition.rooquiz.utmSource}&utm_medium=site&utm_campaign=${definition.rooquiz.utmCampaign ?? definition.model ?? "tests"}&utm_content=fallback`}
               rel="noopener"
               className="text-primary underline underline-offset-4"
             >
