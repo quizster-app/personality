@@ -1,0 +1,15 @@
+{
+  "slug": "introvert-or-extrovert-test",
+  "title": "Introvert or Extrovert Test (IPIP-based)",
+  "category": "personality",
+  "model": "big-five",
+  "questionCount": 20,
+  "estimatedMinutes": 4,
+  "format": "trait-scores",
+  "result": "One Extraversion score from 20 to 100, shown with a Lower, Middle or Higher band and a short explanation.",
+  "basis": "The 20 Extraversion items from the public-domain IPIP Big-Five Factor Markers. A published research item set, but our test has not been independently validated, so treat results as a starting point for reflection.",
+  "rooquiz": {
+    "token": "ubpyreg6",
+    "utmSource": "atlas"
+  }
+}

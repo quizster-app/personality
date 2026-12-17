@@ -675,5 +675,17 @@
     "type": "academic",
     "url": "https://openlibrary.org/works/OL1878267W",
     "note": "Book; catalogue record only. We have not read it and do not describe its contents beyond its popularising role."
+  },
+  {
+    "id": "ipip-bigfive-key",
+    "title": "IPIP Big-Five Factor Markers: scoring key (Factor I, Extraversion)",
+    "label": "IPIP Big-Five Factor Markers",
+    "authors": [
+      "Oregon Research Institute"
+    ],
+    "url": "https://ipip.ori.org/newBigFive5broadKey.htm",
+    "type": "official",
+    "license": "Public domain",
+    "lastVerified": "2026-12-18"
   }
 ]
