@@ -10,6 +10,7 @@
   "basis": "The 20 Extraversion items from the public-domain IPIP Big-Five Factor Markers. A published research item set, but our test has not been independently validated, so treat results as a starting point for reflection.",
   "rooquiz": {
     "token": "ubpyreg6",
-    "utmSource": "atlas"
+    "utmSource": "atlas",
+    "utmCampaign": "introvert-extrovert"
   }
 }
