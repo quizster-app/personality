@@ -687,5 +687,21 @@
     "type": "official",
     "license": "Public domain",
     "lastVerified": "2026-12-18"
+  },
+  {
+    "id": "hodzic-2018",
+    "title": "How efficient are emotional intelligence trainings: A meta-analysis",
+    "authors": [
+      "Hodzic, S.",
+      "Scharfen, J.",
+      "Ripoll, P.",
+      "Holling, H.",
+      "Zenasni, F."
+    ],
+    "year": 2018,
+    "publisher": "Emotion Review, 10(2), 138–148",
+    "doi": "10.1177/1754073917708613",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
   }
 ]
