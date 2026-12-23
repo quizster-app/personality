@@ -703,5 +703,18 @@
     "doi": "10.1177/1754073917708613",
     "type": "academic",
     "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "ipip-permission",
+    "title": "IPIP: Permission to use IPIP items, scales and inventories",
+    "label": "IPIP permission",
+    "authors": [
+      "Oregon Research Institute"
+    ],
+    "url": "https://ipip.ori.org/newPermission.htm",
+    "type": "official",
+    "license": "Public domain",
+    "note": "The site's own statement of permission to use IPIP items, scales and inventories; not legal advice. Page text read 2026-12-24.",
+    "lastVerified": "2026-12-24"
   }
 ]
