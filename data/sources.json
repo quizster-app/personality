@@ -716,5 +716,82 @@
     "license": "Public domain",
     "note": "The site's own statement of permission to use IPIP items, scales and inventories; not legal advice. Page text read 2026-12-24.",
     "lastVerified": "2026-12-24"
+  },
+  {
+    "id": "judge-1999",
+    "title": "The Big Five personality traits, general mental ability, and career success across the life span",
+    "authors": [
+      "Judge, T. A.",
+      "Higgins, C. A.",
+      "Thoresen, C. J.",
+      "Barrick, M. R."
+    ],
+    "year": 1999,
+    "publisher": "Personnel Psychology, 52(3), 621–652",
+    "doi": "10.1111/j.1744-6570.1999.tb00174.x",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "judge-2002",
+    "title": "Personality and leadership: A qualitative and quantitative review",
+    "authors": [
+      "Judge, T. A.",
+      "Bono, J. E.",
+      "Ilies, R.",
+      "Gerhardt, M. W."
+    ],
+    "year": 2002,
+    "publisher": "Journal of Applied Psychology, 87(4), 765–780",
+    "doi": "10.1037/0021-9010.87.4.765",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "ozer-2006",
+    "title": "Personality and the prediction of consequential outcomes",
+    "authors": [
+      "Ozer, D. J.",
+      "Benet-Martínez, V."
+    ],
+    "year": 2006,
+    "publisher": "Annual Review of Psychology, 57, 401–421",
+    "doi": "10.1146/annurev.psych.57.102904.190127",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "morgeson-2007",
+    "title": "Reconsidering the use of personality tests in personnel selection contexts",
+    "authors": [
+      "Morgeson, F. P.",
+      "Campion, M. A.",
+      "Dipboye, R. L.",
+      "Hollenbeck, J. R.",
+      "Murphy, K.",
+      "Schmitt, N."
+    ],
+    "year": 2007,
+    "publisher": "Personnel Psychology, 60(3), 683–729",
+    "doi": "10.1111/j.1744-6570.2007.00089.x",
+    "type": "academic",
+    "note": "Abstract read; full text not read. A contested position: other researchers wrote rebuttals."
+  },
+  {
+    "id": "morgeson-2007b",
+    "title": "Are we getting fooled again? Coming to terms with limitations in the use of personality tests for personnel selection",
+    "authors": [
+      "Morgeson, F. P.",
+      "Campion, M. A.",
+      "Dipboye, R. L.",
+      "Hollenbeck, J. R.",
+      "Murphy, K.",
+      "Schmitt, N."
+    ],
+    "year": 2007,
+    "publisher": "Personnel Psychology, 60(4), 1029–1049",
+    "doi": "10.1111/j.1744-6570.2007.00100.x",
+    "type": "academic",
+    "note": "Abstract read; full text not read. Reply to rebuttals of the authors' earlier paper."
   }
 ]
