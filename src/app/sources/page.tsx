@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SourceList } from "@/components/content/source-list";
 import { getSources } from "@/lib/content";
@@ -27,6 +28,8 @@ export default function Page() {
           Every test and guide on this site lists the sources it relies on. We prefer, in this order: the original questionnaire
           or item pool published by its authors; peer-reviewed research; and only then reputable secondary references. We use
           questionnaire items only when their license allows it, and we write all result descriptions ourselves.
+        
+          For background on the item pool most of our Big Five material draws on, see <Link href="/articles/ipip-explained/">IPIP explained</Link>.
         </p>
         <p>
           Scores are calculated using the scoring key published with each questionnaire. Where a test has no
