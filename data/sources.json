@@ -793,5 +793,49 @@
     "doi": "10.1111/j.1744-6570.2007.00100.x",
     "type": "academic",
     "note": "Abstract read; full text not read. Reply to rebuttals of the authors' earlier paper."
+  },
+  {
+    "id": "dyrenforth-2010",
+    "title": "Are the Big Five personality traits related to relationship satisfaction? Actor, partner, and similarity effects in three national samples of married couples",
+    "authors": [
+      "Dyrenforth, P. S.",
+      "Kashy, D. A.",
+      "Donnellan, M. B.",
+      "Lucas, R. E."
+    ],
+    "year": 2010,
+    "publisher": "Journal of Personality and Social Psychology, 99(4), 690–702",
+    "doi": "10.1037/a0020385",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "karney-bradbury-1997",
+    "title": "Neuroticism, marital interaction, and the trajectory of marital satisfaction",
+    "authors": [
+      "Karney, B. R.",
+      "Bradbury, T. N."
+    ],
+    "year": 1997,
+    "publisher": "Journal of Personality and Social Psychology, 72(5), 1075–1092",
+    "doi": "10.1037/0022-3514.72.5.1075",
+    "type": "academic",
+    "note": "Abstract read; full text not read."
+  },
+  {
+    "id": "malouff-2010",
+    "title": "The five-factor model of personality and relationship satisfaction of intimate partners: A meta-analysis",
+    "authors": [
+      "Malouff, J. M.",
+      "Thorsteinsson, E. B.",
+      "Schutte, N. S.",
+      "Bhullar, N.",
+      "Rooke, S. E."
+    ],
+    "year": 2010,
+    "publisher": "Journal of Research in Personality, 44(1), 124–127",
+    "doi": "10.1016/j.jrp.2009.09.004",
+    "type": "academic",
+    "note": "Metadata checked only; abstract and full text not read."
   }
 ]
